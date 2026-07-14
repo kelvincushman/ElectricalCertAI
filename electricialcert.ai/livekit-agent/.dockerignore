@@ -1,0 +1,30 @@
+# Ignore Python cache and virtual environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+
+# Ignore local environment files
+.env
+.env.local
+
+# Ignore development files
+*.log
+*.pid
+*.seed
+*.pid.lock
+.DS_Store
+
+# Ignore git files
+.git/
+.gitignore
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo

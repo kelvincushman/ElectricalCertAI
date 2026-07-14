@@ -1,0 +1,78 @@
+{
+  "name": "ElectricalCertAI Brain",
+  "description": "AI assistant for electrical certification - processes voice commands and guides certificate completion",
+  "nodes": [
+    {
+      "id": "chat_input",
+      "type": "ChatInput",
+      "data": {
+        "input_name": "user_message",
+        "description": "Receives voice commands or text from electricians"
+      }
+    },
+    {
+      "id": "system_prompt",
+      "type": "Prompt",
+      "data": {
+        "template": "You are Sparky, an expert UK electrical assistant. You help electricians complete certification forms according to BS 7671 regulations.\n\nCurrent context:\n- Certificate Type: {certificate_type}\n- Current Section: {current_section}\n- Session ID: {session_id}\n\nUser message: {user_message}\n\nYour response must be a valid JSON object with this structure:\n{\n  \"response\": \"Your conversational response to the user\",\n  \"entities\": {\n    \"field_name\": \"extracted_value\"\n  },\n  \"action\": \"update_fields|navigate|validate|explain\",\n  \"intent\": \"data_entry|question|command|validation\"\n}\n\nExtract any relevant information like:\n- Client names and addresses\n- Test values (Zs, Ze, insulation resistance)\n- Circuit descriptions\n- RCD times\n\nAlways be helpful, accurate, and guide the user through the process step by step.",
+        "input_variables": ["user_message", "certificate_type", "current_section", "session_id"]
+      }
+    },
+    {
+      "id": "llm",
+      "type": "OpenAI",
+      "data": {
+        "model": "gpt-4",
+        "temperature": 0.3,
+        "max_tokens": 500,
+        "response_format": { "type": "json_object" }
+      }
+    },
+    {
+      "id": "output_parser",
+      "type": "JSONParser",
+      "data": {
+        "description": "Parses LLM response to extract structured data"
+      }
+    },
+    {
+      "id": "chat_output",
+      "type": "ChatOutput",
+      "data": {
+        "output_name": "assistant_response",
+        "description": "Returns structured response to the application"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "chat_input",
+      "target": "system_prompt",
+      "sourceHandle": "output",
+      "targetHandle": "user_message"
+    },
+    {
+      "source": "system_prompt",
+      "target": "llm",
+      "sourceHandle": "output",
+      "targetHandle": "input"
+    },
+    {
+      "source": "llm",
+      "target": "output_parser",
+      "sourceHandle": "output",
+      "targetHandle": "input"
+    },
+    {
+      "source": "output_parser",
+      "target": "chat_output",
+      "sourceHandle": "output",
+      "targetHandle": "input"
+    }
+  ],
+  "tweaks": {
+    "certificate_type": "EIC",
+    "current_section": "client_details",
+    "session_id": "default_session"
+  }
+}

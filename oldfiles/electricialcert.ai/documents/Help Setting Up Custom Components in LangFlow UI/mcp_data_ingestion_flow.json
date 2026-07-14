@@ -1,0 +1,348 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-Ingestion",
+        "type": "genericNode",
+        "position": {"x": 100, "y": 300},
+        "data": {
+          "type": "ChatInput",
+          "node": {
+            "template": {
+              "input_value": {
+                "type": "str",
+                "value": "",
+                "display_name": "Ingestion Request"
+              }
+            },
+            "display_name": "Ingestion Request Input",
+            "documentation": "Input for data ingestion requests"
+          }
+        }
+      },
+      {
+        "id": "MCPDataIngestionTool-1",
+        "type": "genericNode",
+        "position": {"x": 400, "y": 300},
+        "data": {
+          "type": "MCPDataIngestionTool",
+          "node": {
+            "template": {
+              "tool_request": {
+                "type": "str",
+                "value": "",
+                "display_name": "Tool Request"
+              },
+              "enable_quality_filtering": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Enable Quality Filtering"
+              },
+              "enable_deduplication": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Enable Deduplication"
+              },
+              "priority_sources": {
+                "type": "list",
+                "value": ["nfpa.org", "nec.org", "ieee.org", "osha.gov"],
+                "display_name": "Priority Sources"
+              }
+            },
+            "display_name": "MCP Data Ingestion Tool",
+            "documentation": "Main data ingestion orchestrator"
+          }
+        }
+      },
+      {
+        "id": "TwelveLabsAnalyzer-1",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 100},
+        "data": {
+          "type": "TwelveLabsAnalyzer",
+          "node": {
+            "template": {
+              "api_key": {
+                "type": "str",
+                "value": "",
+                "display_name": "Twelve Labs API Key",
+                "password": true
+              },
+              "video_url": {
+                "type": "str",
+                "value": "",
+                "display_name": "Video URL"
+              },
+              "index_id": {
+                "type": "str",
+                "value": "electrical_training_videos",
+                "display_name": "Index ID"
+              },
+              "extract_transcript": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Transcript"
+              },
+              "extract_visual_embeddings": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Visual Embeddings"
+              },
+              "extract_topics": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Topics"
+              }
+            },
+            "display_name": "Twelve Labs Video Analyzer",
+            "documentation": "Processes electrical training videos"
+          }
+        }
+      },
+      {
+        "id": "FirecrawlScraper-1",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 300},
+        "data": {
+          "type": "FirecrawlScraper",
+          "node": {
+            "template": {
+              "api_key": {
+                "type": "str",
+                "value": "",
+                "display_name": "Firecrawl API Key",
+                "password": true
+              },
+              "urls": {
+                "type": "list",
+                "value": [
+                  "https://forums.electriciantalk.com/",
+                  "https://www.nfpa.org/codes-and-standards",
+                  "https://diy.stackexchange.com/questions/tagged/electrical"
+                ],
+                "display_name": "URLs to Scrape"
+              },
+              "scrape_subpages": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Scrape Subpages"
+              },
+              "max_depth": {
+                "type": "int",
+                "value": 2,
+                "display_name": "Max Crawl Depth"
+              },
+              "extract_qa_pairs": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Q&A Pairs"
+              }
+            },
+            "display_name": "Firecrawl Web Scraper",
+            "documentation": "Scrapes electrical forums and websites"
+          }
+        }
+      },
+      {
+        "id": "PDFProcessor-1",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 500},
+        "data": {
+          "type": "PDFProcessor",
+          "node": {
+            "template": {
+              "pdf_files": {
+                "type": "file",
+                "value": [],
+                "display_name": "PDF Files",
+                "file_types": ["pdf"]
+              },
+              "extract_tables": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Tables"
+              },
+              "extract_diagrams_metadata": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Extract Diagram Metadata"
+              },
+              "chunk_strategy": {
+                "type": "str",
+                "value": "semantic",
+                "display_name": "Chunking Strategy"
+              }
+            },
+            "display_name": "PDF Processor",
+            "documentation": "Processes electrical code books and manuals"
+          }
+        }
+      },
+      {
+        "id": "OpenAIEmbeddings-1",
+        "type": "genericNode",
+        "position": {"x": 1000, "y": 300},
+        "data": {
+          "type": "OpenAIEmbeddings",
+          "node": {
+            "template": {
+              "model": {
+                "type": "str",
+                "value": "text-embedding-3-small",
+                "display_name": "Model"
+              },
+              "openai_api_key": {
+                "type": "str",
+                "value": "",
+                "display_name": "OpenAI API Key",
+                "password": true
+              }
+            },
+            "display_name": "Embedding Model",
+            "documentation": "Creates embeddings for vector storage"
+          }
+        }
+      },
+      {
+        "id": "AstraDB-VectorStore",
+        "type": "genericNode",
+        "position": {"x": 1300, "y": 300},
+        "data": {
+          "type": "AstraDB",
+          "node": {
+            "template": {
+              "collection_name": {
+                "type": "str",
+                "value": "electrical_standards",
+                "display_name": "Collection Name"
+              },
+              "token": {
+                "type": "str",
+                "value": "",
+                "display_name": "Astra DB Token",
+                "password": true
+              },
+              "api_endpoint": {
+                "type": "str",
+                "value": "",
+                "display_name": "API Endpoint"
+              },
+              "embedding_dimension": {
+                "type": "int",
+                "value": 1536,
+                "display_name": "Embedding Dimension"
+              },
+              "metric": {
+                "type": "str",
+                "value": "cosine",
+                "display_name": "Distance Metric"
+              }
+            },
+            "display_name": "Astra DB Vector Store",
+            "documentation": "Stores processed content as vectors"
+          }
+        }
+      },
+      {
+        "id": "ProgressMonitor-1",
+        "type": "genericNode",
+        "position": {"x": 1000, "y": 500},
+        "data": {
+          "type": "CustomComponent",
+          "node": {
+            "template": {
+              "code": {
+                "type": "code",
+                "value": "from langflow.custom import CustomComponent\nfrom langflow.inputs import HandleInput\nfrom langflow.outputs import MessageOutput\nfrom typing import List\nimport json\n\nclass IngestionProgressMonitor(CustomComponent):\n    display_name = \"Ingestion Progress Monitor\"\n    description = \"Monitor and report ingestion progress with MCP compatibility\"\n    \n    inputs = [\n        HandleInput(\n            name=\"processed_data\",\n            display_name=\"Processed Data\",\n            input_types=[\"Data\"],\n            is_list=True\n        )\n    ]\n    \n    outputs = [\n        MessageOutput(\n            name=\"progress_report\",\n            display_name=\"Progress Report\"\n        )\n    ]\n    \n    def build(self, processed_data: List) -> str:\n        if not processed_data:\n            return \"No data processed\"\n        \n        stats = {\n            \"total_chunks\": len(processed_data),\n            \"by_type\": {},\n            \"by_source\": {},\n            \"by_category\": {},\n            \"quality_metrics\": {\n                \"high_quality\": 0,\n                \"medium_quality\": 0,\n                \"low_quality\": 0\n            }\n        }\n        \n        for data in processed_data:\n            # Count by type\n            data_type = data.metadata.get('type', 'unknown')\n            stats['by_type'][data_type] = stats['by_type'].get(data_type, 0) + 1\n            \n            # Count by source\n            source = data.metadata.get('source', 'unknown')\n            if len(source) > 50:\n                source = source[:50] + '...'\n            stats['by_source'][source] = stats['by_source'].get(source, 0) + 1\n            \n            # Count by category\n            category = data.metadata.get('content_category', 'unknown')\n            stats['by_category'][category] = stats['by_category'].get(category, 0) + 1\n            \n            # Quality metrics\n            quality = data.metadata.get('quality_score', 0.5)\n            if quality > 0.7:\n                stats['quality_metrics']['high_quality'] += 1\n            elif quality > 0.4:\n                stats['quality_metrics']['medium_quality'] += 1\n            else:\n                stats['quality_metrics']['low_quality'] += 1\n        \n        report = f\"\"\"🔄 Data Ingestion Complete!\n        \n📊 **Summary:**\n- Total chunks processed: {stats['total_chunks']}\n- High quality content: {stats['quality_metrics']['high_quality']}\n- Medium quality content: {stats['quality_metrics']['medium_quality']}\n- Low quality content: {stats['quality_metrics']['low_quality']}\n        \n📁 **Content by type:**\n{json.dumps(stats['by_type'], indent=2)}\n        \n🏷️ **Content by category:**\n{json.dumps(stats['by_category'], indent=2)}\n        \n🌐 **Top sources:**\n{json.dumps(dict(list(stats['by_source'].items())[:5]), indent=2)}\n        \n✅ Ready for vector storage and retrieval!\n        \"\"\"\n        \n        return report"
+              }
+            },
+            "display_name": "Progress Monitor",
+            "documentation": "Monitors ingestion progress"
+          }
+        }
+      },
+      {
+        "id": "ChatOutput-Ingestion",
+        "type": "genericNode",
+        "position": {"x": 1300, "y": 500},
+        "data": {
+          "type": "ChatOutput",
+          "node": {
+            "template": {
+              "should_store_message": {
+                "type": "bool",
+                "value": false,
+                "display_name": "Store Message"
+              }
+            },
+            "display_name": "Ingestion Report Output",
+            "documentation": "Outputs ingestion progress report"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-1",
+        "source": "ChatInput-Ingestion",
+        "sourceHandle": "message",
+        "target": "MCPDataIngestionTool-1",
+        "targetHandle": "tool_request",
+        "animated": true
+      },
+      {
+        "id": "edge-2",
+        "source": "TwelveLabsAnalyzer-1",
+        "sourceHandle": "video_data",
+        "target": "MCPDataIngestionTool-1",
+        "targetHandle": "twelve_labs_component"
+      },
+      {
+        "id": "edge-3",
+        "source": "FirecrawlScraper-1",
+        "sourceHandle": "scraped_data",
+        "target": "MCPDataIngestionTool-1",
+        "targetHandle": "firecrawl_component"
+      },
+      {
+        "id": "edge-4",
+        "source": "PDFProcessor-1",
+        "sourceHandle": "pdf_chunks",
+        "target": "MCPDataIngestionTool-1",
+        "targetHandle": "pdf_processor_component"
+      },
+      {
+        "id": "edge-5",
+        "source": "MCPDataIngestionTool-1",
+        "sourceHandle": "processed_data",
+        "target": "OpenAIEmbeddings-1",
+        "targetHandle": "input_data"
+      },
+      {
+        "id": "edge-6",
+        "source": "OpenAIEmbeddings-1",
+        "sourceHandle": "embeddings",
+        "target": "AstraDB-VectorStore",
+        "targetHandle": "embeddings"
+      },
+      {
+        "id": "edge-7",
+        "source": "MCPDataIngestionTool-1",
+        "sourceHandle": "processed_data",
+        "target": "ProgressMonitor-1",
+        "targetHandle": "processed_data"
+      },
+      {
+        "id": "edge-8",
+        "source": "ProgressMonitor-1",
+        "sourceHandle": "progress_report",
+        "target": "ChatOutput-Ingestion",
+        "targetHandle": "message"
+      }
+    ]
+  },
+  "description": "MCP-enhanced data ingestion pipeline for electrical certification content",
+  "name": "MCP Data Ingestion Pipeline",
+  "last_tested_version": "1.1.0"
+}
+

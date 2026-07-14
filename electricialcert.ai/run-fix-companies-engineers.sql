@@ -1,0 +1,12 @@
+-- Instructions to run this SQL script:
+-- 
+-- 1. Go to your Supabase dashboard: https://supabase.com/dashboard/project/khuzdeuwqdrjhxgzbgjr/sql
+-- 2. Copy and paste the contents of fix-companies-engineers-tables.sql
+-- 3. Click "Run"
+-- 
+-- This will:
+-- - Drop and recreate the companies and engineers tables with correct column names
+-- - Set up proper RLS policies
+-- - Insert default data for your user
+--
+-- After running this, refresh your app and the 406 errors should be resolved.

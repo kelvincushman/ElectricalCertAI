@@ -1,0 +1,98 @@
+.credit-balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  user-select: none;
+}
+
+.credit-balance:hover {
+  background: rgba(16, 185, 129, 0.2);
+  transform: translateY(-1px);
+}
+
+.credit-balance.loading {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.credit-balance.loading:hover {
+  transform: none;
+}
+
+.credit-icon {
+  font-size: 16px;
+}
+
+.credit-amount {
+  font-weight: 600;
+  color: #10b981;
+  font-size: 16px;
+}
+
+.credit-label {
+  color: #1a1a1a;
+  font-size: 12px;
+}
+
+.credit-balance.low {
+  background: rgba(255, 149, 0, 0.1);
+  animation: pulse 2s infinite;
+}
+
+.credit-balance.low:hover {
+  background: rgba(255, 149, 0, 0.2);
+}
+
+.credit-balance.low .credit-amount {
+  color: #FF9500;
+}
+
+.low-indicator {
+  color: #FF9500;
+  font-weight: bold;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .credit-balance {
+    padding: 6px 12px;
+    gap: 4px;
+  }
+
+  .credit-amount {
+    font-size: 14px;
+  }
+
+  .credit-label {
+    display: none;
+  }
+}

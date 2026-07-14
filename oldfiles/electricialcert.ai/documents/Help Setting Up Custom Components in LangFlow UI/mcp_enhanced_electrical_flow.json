@@ -1,0 +1,343 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-1",
+        "type": "genericNode",
+        "position": {"x": 100, "y": 300},
+        "data": {
+          "type": "ChatInput",
+          "node": {
+            "template": {
+              "input_value": {
+                "type": "str",
+                "value": "",
+                "display_name": "User Query"
+              }
+            },
+            "display_name": "Voice/Chat Input",
+            "documentation": "Receives queries from chat or voice input"
+          }
+        }
+      },
+      {
+        "id": "MCPEnhancedAgent-1",
+        "type": "genericNode", 
+        "position": {"x": 400, "y": 300},
+        "data": {
+          "type": "MCPEnhancedAgent",
+          "node": {
+            "template": {
+              "user_query": {
+                "type": "str",
+                "value": "",
+                "display_name": "User Query"
+              },
+              "system_prompt": {
+                "type": "str",
+                "value": "You are Sparky, an expert electrical certification assistant with access to powerful MCP tools.\n\nYour capabilities include:\n1. Data Ingestion: Process videos, PDFs, and web content about electrical topics\n2. Vector Search: Search electrical standards and documentation\n3. Web Search: Find current regulations and updates\n4. User Management: Track progress and personalize responses\n5. Analysis: Analyze electrical codes and provide detailed explanations\n\nTool Selection Strategy:\n- For content ingestion: Use MCP Data Ingestion Tool\n- For standard queries: Use Vector Search Tool first\n- For current info: Use both Vector Search and Web Search\n- For user-specific queries: Include User Profile Tool\n- For complex analysis: Chain multiple tools\n\nAlways cite specific code sections and prioritize safety in electrical work.",
+                "display_name": "System Prompt"
+              },
+              "enable_tool_chaining": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Enable Tool Chaining"
+              },
+              "enable_parallel_tools": {
+                "type": "bool", 
+                "value": true,
+                "display_name": "Enable Parallel Tools"
+              }
+            },
+            "display_name": "MCP Enhanced Agent",
+            "documentation": "Main agent with MCP tool capabilities"
+          }
+        }
+      },
+      {
+        "id": "MCPTools-DataIngestion",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 100},
+        "data": {
+          "type": "MCPTools",
+          "node": {
+            "template": {
+              "mcp_server": {
+                "type": "str",
+                "value": "data_ingestion_server",
+                "display_name": "MCP Server"
+              },
+              "tool": {
+                "type": "str", 
+                "value": "electrical_data_ingestion",
+                "display_name": "Tool"
+              },
+              "server_config": {
+                "type": "dict",
+                "value": {
+                  "name": "data_ingestion_server",
+                  "command": "uvx",
+                  "args": ["langflow-mcp-server", "--flow-id", "data-ingestion-flow"],
+                  "env": {}
+                },
+                "display_name": "Server Config"
+              }
+            },
+            "display_name": "MCP Data Ingestion Tool",
+            "documentation": "MCP tool for data ingestion capabilities"
+          }
+        }
+      },
+      {
+        "id": "MCPTools-VectorSearch",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 250},
+        "data": {
+          "type": "MCPTools",
+          "node": {
+            "template": {
+              "mcp_server": {
+                "type": "str",
+                "value": "astra_db_server",
+                "display_name": "MCP Server"
+              },
+              "tool": {
+                "type": "str",
+                "value": "vector_search",
+                "display_name": "Tool"
+              },
+              "server_config": {
+                "type": "dict",
+                "value": {
+                  "name": "astra_db_server",
+                  "command": "npx",
+                  "args": ["@datastax/astra-db-mcp-server"],
+                  "env": {
+                    "ASTRA_DB_TOKEN": "${ASTRA_DB_TOKEN}",
+                    "ASTRA_DB_API_ENDPOINT": "${ASTRA_DB_API_ENDPOINT}"
+                  }
+                },
+                "display_name": "Server Config"
+              }
+            },
+            "display_name": "MCP Vector Search Tool",
+            "documentation": "MCP tool for vector database search"
+          }
+        }
+      },
+      {
+        "id": "MCPTools-WebSearch",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 400},
+        "data": {
+          "type": "MCPTools",
+          "node": {
+            "template": {
+              "mcp_server": {
+                "type": "str",
+                "value": "web_search_server",
+                "display_name": "MCP Server"
+              },
+              "tool": {
+                "type": "str",
+                "value": "web_search",
+                "display_name": "Tool"
+              },
+              "server_config": {
+                "type": "dict",
+                "value": {
+                  "name": "web_search_server",
+                  "command": "uvx",
+                  "args": ["mcp-server-fetch"],
+                  "env": {}
+                },
+                "display_name": "Server Config"
+              }
+            },
+            "display_name": "MCP Web Search Tool",
+            "documentation": "MCP tool for web search capabilities"
+          }
+        }
+      },
+      {
+        "id": "MCPTools-UserProfile",
+        "type": "genericNode",
+        "position": {"x": 700, "y": 550},
+        "data": {
+          "type": "MCPTools",
+          "node": {
+            "template": {
+              "mcp_server": {
+                "type": "str",
+                "value": "user_profile_server",
+                "display_name": "MCP Server"
+              },
+              "tool": {
+                "type": "str",
+                "value": "user_profile_management",
+                "display_name": "Tool"
+              },
+              "server_config": {
+                "type": "dict",
+                "value": {
+                  "name": "user_profile_server",
+                  "command": "uvx",
+                  "args": ["langflow-mcp-server", "--flow-id", "user-profile-flow"],
+                  "env": {}
+                },
+                "display_name": "Server Config"
+              }
+            },
+            "display_name": "MCP User Profile Tool",
+            "documentation": "MCP tool for user profile management"
+          }
+        }
+      },
+      {
+        "id": "ConditionalRouter-1",
+        "type": "genericNode",
+        "position": {"x": 1000, "y": 300},
+        "data": {
+          "type": "ConditionalRouter",
+          "node": {
+            "template": {
+              "condition": {
+                "type": "code",
+                "value": "def route_response(agent_response, mcp_results):\n    # Route based on response confidence and completeness\n    if 'error' in agent_response.lower():\n        return 'error_handling'\n    elif 'insufficient' in agent_response.lower():\n        return 'additional_search'\n    else:\n        return 'format_response'",
+                "display_name": "Routing Logic"
+              }
+            },
+            "display_name": "Response Router",
+            "documentation": "Routes based on agent response quality"
+          }
+        }
+      },
+      {
+        "id": "PromptTemplate-Response",
+        "type": "genericNode",
+        "position": {"x": 1300, "y": 300},
+        "data": {
+          "type": "PromptTemplate",
+          "node": {
+            "template": {
+              "template": {
+                "type": "str",
+                "value": "## Electrical Certification Assistant Response\n\n**Query:** {user_query}\n\n**Analysis:** {agent_response}\n\n**Sources Used:** {mcp_tools_used}\n\n**Confidence Level:** {confidence_level}\n\n---\n\n{formatted_response}\n\n---\n\n**Safety Reminder:** ⚠️ Always consult with a licensed electrician and follow local electrical codes for any electrical work.\n\n**Need Help?** Ask me about:\n- NEC code sections\n- Electrical safety practices  \n- Certification exam topics\n- Wiring diagrams and calculations",
+                "display_name": "Response Template"
+              }
+            },
+            "display_name": "Response Formatter",
+            "documentation": "Formats the final response with context"
+          }
+        }
+      },
+      {
+        "id": "ChatOutput-1",
+        "type": "genericNode",
+        "position": {"x": 1600, "y": 300},
+        "data": {
+          "type": "ChatOutput",
+          "node": {
+            "template": {
+              "should_store_message": {
+                "type": "bool",
+                "value": true,
+                "display_name": "Store Message"
+              }
+            },
+            "display_name": "Chat/Voice Output",
+            "documentation": "Sends response to chat or voice"
+          }
+        }
+      },
+      {
+        "id": "ElevenLabsVoice-1",
+        "type": "genericNode",
+        "position": {"x": 1600, "y": 450},
+        "data": {
+          "type": "CustomComponent",
+          "node": {
+            "template": {
+              "code": {
+                "type": "code",
+                "value": "from langflow.custom import CustomComponent\nfrom langflow.inputs import MessageTextInput, StrInput, BoolInput\nfrom langflow.outputs import MessageOutput\nimport requests\nimport json\n\nclass ElevenLabsVoiceOutput(CustomComponent):\n    display_name = \"ElevenLabs Voice Output\"\n    description = \"Convert text to speech using ElevenLabs\"\n    \n    inputs = [\n        MessageTextInput(\n            name=\"text\",\n            display_name=\"Text to Speak\"\n        ),\n        StrInput(\n            name=\"voice_id\",\n            display_name=\"Voice ID\",\n            value=\"IKne3meq5aSn9XLyUdCD\"  # Charlie UK voice\n        ),\n        StrInput(\n            name=\"api_key\",\n            display_name=\"ElevenLabs API Key\",\n            password=True\n        ),\n        BoolInput(\n            name=\"enabled\",\n            display_name=\"Voice Enabled\",\n            value=True\n        )\n    ]\n    \n    outputs = [\n        MessageOutput(\n            name=\"audio_response\",\n            display_name=\"Audio Response\"\n        )\n    ]\n    \n    def build(self, text: str, voice_id: str, api_key: str, enabled: bool) -> str:\n        if not enabled or not api_key:\n            return f\"Voice disabled. Text: {text[:100]}...\"\n        \n        try:\n            # ElevenLabs TTS API call\n            url = f\"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}\"\n            headers = {\n                \"Accept\": \"audio/mpeg\",\n                \"Content-Type\": \"application/json\",\n                \"xi-api-key\": api_key\n            }\n            data = {\n                \"text\": text,\n                \"model_id\": \"eleven_flash_v2_5\",\n                \"voice_settings\": {\n                    \"stability\": 0.5,\n                    \"similarity_boost\": 0.75\n                }\n            }\n            \n            response = requests.post(url, json=data, headers=headers)\n            \n            if response.status_code == 200:\n                return f\"Audio generated successfully for: {text[:50]}...\"\n            else:\n                return f\"Audio generation failed: {response.status_code}\"\n                \n        except Exception as e:\n            return f\"Audio generation error: {str(e)}\""
+              }
+            },
+            "display_name": "Voice Output Handler",
+            "documentation": "Handles ElevenLabs TTS"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-1",
+        "source": "ChatInput-1",
+        "sourceHandle": "message",
+        "target": "MCPEnhancedAgent-1",
+        "targetHandle": "user_query",
+        "animated": true
+      },
+      {
+        "id": "edge-2",
+        "source": "MCPTools-DataIngestion",
+        "sourceHandle": "toolset",
+        "target": "MCPEnhancedAgent-1",
+        "targetHandle": "mcp_tools"
+      },
+      {
+        "id": "edge-3",
+        "source": "MCPTools-VectorSearch",
+        "sourceHandle": "toolset",
+        "target": "MCPEnhancedAgent-1",
+        "targetHandle": "vector_search_tool"
+      },
+      {
+        "id": "edge-4",
+        "source": "MCPTools-WebSearch",
+        "sourceHandle": "toolset",
+        "target": "MCPEnhancedAgent-1",
+        "targetHandle": "web_search_tool"
+      },
+      {
+        "id": "edge-5",
+        "source": "MCPTools-UserProfile",
+        "sourceHandle": "toolset",
+        "target": "MCPEnhancedAgent-1",
+        "targetHandle": "mcp_tools"
+      },
+      {
+        "id": "edge-6",
+        "source": "MCPEnhancedAgent-1",
+        "sourceHandle": "response",
+        "target": "ConditionalRouter-1",
+        "targetHandle": "agent_response"
+      },
+      {
+        "id": "edge-7",
+        "source": "ConditionalRouter-1",
+        "sourceHandle": "format_response",
+        "target": "PromptTemplate-Response",
+        "targetHandle": "agent_response"
+      },
+      {
+        "id": "edge-8",
+        "source": "PromptTemplate-Response",
+        "sourceHandle": "formatted_prompt",
+        "target": "ChatOutput-1",
+        "targetHandle": "message"
+      },
+      {
+        "id": "edge-9",
+        "source": "PromptTemplate-Response",
+        "sourceHandle": "formatted_prompt",
+        "target": "ElevenLabsVoice-1",
+        "targetHandle": "text"
+      }
+    ]
+  },
+  "description": "MCP-enhanced electrical certification assistant with advanced tool capabilities",
+  "name": "MCP Enhanced Electrical Certification Flow",
+  "last_tested_version": "1.1.0"
+}
+

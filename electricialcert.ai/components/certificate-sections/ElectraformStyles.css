@@ -1,0 +1,798 @@
+/* Electraform Section Styles */
+/* Uses CSS variables from emerald.css for centralized theming */
+/* COMPREHENSIVE CERTIFICATE FORM STYLING - Black text, clear inputs, branded */
+
+/* Main section container - card style */
+.electraform-section {
+  background: #ffffff !important;
+  margin: 0 0 24px 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+  overflow: visible !important;
+}
+
+/* Header with gradient green background */
+.electraform-header {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  padding: 16px 24px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  border-bottom: 3px solid #047857 !important;
+}
+
+/* Content area - clean white with padding */
+.electraform-content {
+  padding: 20px !important;
+  background: #ffffff !important;
+  overflow: visible !important;
+}
+
+/* ============================================
+   FORM GROUPS & LABELS - Black readable text
+   ============================================ */
+.electraform-section .form-group,
+.client-details-electraform .form-group,
+.installation-details-electraform .form-group,
+.supply-characteristics-electraform .form-group,
+.circuit-test-results-electraform .form-group,
+.eicr-observations-electraform .form-group,
+.declaration-electraform .form-group,
+.inspection-schedule-electraform .form-group,
+.designer-details-electraform .form-group {
+  margin-bottom: 16px;
+}
+
+.electraform-section label,
+.client-details-electraform label,
+.installation-details-electraform label,
+.supply-characteristics-electraform label,
+.circuit-test-results-electraform label,
+.eicr-observations-electraform label,
+.declaration-electraform label,
+.inspection-schedule-electraform label,
+.designer-details-electraform label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1a1a1a !important;
+  font-size: 14px;
+}
+
+/* Section headers within forms */
+.electraform-section h3,
+.electraform-section h4,
+.client-details-electraform h3,
+.client-details-electraform h4,
+.installation-details-electraform h3,
+.installation-details-electraform h4,
+.supply-characteristics-electraform h3,
+.supply-characteristics-electraform h4,
+.circuit-test-results-electraform h3,
+.circuit-test-results-electraform h4 {
+  color: #1a1a1a !important;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   INPUTS - Clear borders, white bg, black text
+   ============================================ */
+.electraform-section input,
+.electraform-section textarea,
+.electraform-section select,
+.client-details-electraform input,
+.client-details-electraform textarea,
+.client-details-electraform select,
+.installation-details-electraform input,
+.installation-details-electraform textarea,
+.installation-details-electraform select,
+.supply-characteristics-electraform input,
+.supply-characteristics-electraform textarea,
+.supply-characteristics-electraform select,
+.circuit-test-results-electraform input,
+.circuit-test-results-electraform textarea,
+.circuit-test-results-electraform select,
+.eicr-observations-electraform input,
+.eicr-observations-electraform textarea,
+.eicr-observations-electraform select,
+.declaration-electraform input,
+.declaration-electraform textarea,
+.declaration-electraform select,
+.inspection-schedule-electraform input,
+.inspection-schedule-electraform textarea,
+.inspection-schedule-electraform select,
+.designer-details-electraform input,
+.designer-details-electraform textarea,
+.designer-details-electraform select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  border: 2px solid #d1d5db !important;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input focus state with theme color */
+.electraform-section input:focus,
+.electraform-section textarea:focus,
+.electraform-section select:focus,
+.client-details-electraform input:focus,
+.client-details-electraform textarea:focus,
+.client-details-electraform select:focus,
+.installation-details-electraform input:focus,
+.installation-details-electraform textarea:focus,
+.installation-details-electraform select:focus,
+.supply-characteristics-electraform input:focus,
+.supply-characteristics-electraform textarea:focus,
+.supply-characteristics-electraform select:focus,
+.circuit-test-results-electraform input:focus,
+.circuit-test-results-electraform textarea:focus,
+.circuit-test-results-electraform select:focus,
+.eicr-observations-electraform input:focus,
+.eicr-observations-electraform textarea:focus,
+.eicr-observations-electraform select:focus,
+.declaration-electraform input:focus,
+.declaration-electraform textarea:focus,
+.declaration-electraform select:focus,
+.inspection-schedule-electraform input:focus,
+.inspection-schedule-electraform textarea:focus,
+.inspection-schedule-electraform select:focus,
+.designer-details-electraform input:focus,
+.designer-details-electraform textarea:focus,
+.designer-details-electraform select:focus {
+  outline: none;
+  border-color: var(--theme-primary, #10b981) !important;
+  box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb, 16, 185, 129), 0.15) !important;
+}
+
+/* Read-only inputs */
+.electraform-section input[readonly],
+.client-details-electraform input[readonly],
+.installation-details-electraform input[readonly] {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  cursor: not-allowed;
+}
+
+/* Placeholder text */
+.electraform-section input::placeholder,
+.electraform-section textarea::placeholder,
+.client-details-electraform input::placeholder,
+.client-details-electraform textarea::placeholder,
+.installation-details-electraform input::placeholder,
+.installation-details-electraform textarea::placeholder {
+  color: #4b5563 !important;
+  font-style: italic;
+}
+
+/* Row layouts - Professional grid system */
+.electraform-row {
+  display: flex !important;
+  gap: 16px !important;
+  margin-bottom: 16px !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+}
+
+.electraform-row.two-columns {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  margin-bottom: 16px !important;
+  overflow: visible !important;
+}
+
+.electraform-row.three-columns {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  gap: 20px !important;
+  margin-bottom: 16px !important;
+  overflow: visible !important;
+}
+
+.electraform-row.four-columns {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+  margin-bottom: 16px !important;
+  overflow: visible !important;
+}
+
+.electraform-column {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+/* Field styles */
+.electraform-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: visible !important;
+}
+
+.electraform-field.full-width {
+  width: 100%;
+}
+
+.electraform-field label {
+  font-size: 13px;
+  color: #1a1a1a !important;
+  margin-bottom: 6px;
+  font-weight: 600;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  overflow: visible !important;
+}
+
+/* Input styles - Professional polished look */
+.electraform-input,
+.electraform-select,
+.electraform-textarea {
+  padding: 10px 14px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  transition: border-color 0.2s ease !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+.electraform-input:hover,
+.electraform-select:hover,
+.electraform-textarea:hover {
+  border-color: #9ca3af !important;
+  background: #ffffff !important;
+}
+
+.electraform-input:focus,
+.electraform-select:focus,
+.electraform-textarea:focus {
+  outline: none !important;
+  border-color: #10b981 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+}
+
+.electraform-input.error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.electraform-input.small {
+  width: 100px !important;
+  text-align: center !important;
+}
+
+.electraform-textarea {
+  resize: vertical !important;
+  min-height: 80px !important;
+}
+
+/* Select dropdown styling */
+.electraform-select {
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 12px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px !important;
+  padding-right: 40px !important;
+  cursor: pointer !important;
+}
+
+/* Field with button - modern layout */
+.field-with-button {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+
+.field-with-button .electraform-input {
+  flex: 1 !important;
+}
+
+/* Add New button - professional green style */
+.add-new-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 12px 20px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3) !important;
+}
+
+.add-new-button:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4) !important;
+}
+
+.plus-icon {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================
+   CHECKBOX & RADIO - INLINE HORIZONTAL LAYOUT
+   ============================================ */
+
+/* INLINE CHECKBOX GROUP - Used across all certificates */
+.checkbox-group-inline {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  align-items: center !important;
+  margin-top: 8px !important;
+}
+
+/* INDIVIDUAL CHECKBOX ITEM - Styled pill/chip */
+.checkbox-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  color: #1f2937 !important;
+  padding: 10px 16px !important;
+  background: linear-gradient(to bottom, #ffffff, #f9fafb) !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  user-select: none !important;
+}
+
+.checkbox-item:hover {
+  background: linear-gradient(to bottom, #f0fdf4, #ecfdf5) !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+.checkbox-item input[type="checkbox"],
+.checkbox-item input[type="radio"] {
+  width: 20px !important;
+  height: 20px !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  accent-color: #10b981 !important;
+  flex-shrink: 0 !important;
+}
+
+.checkbox-item span {
+  color: #1f2937 !important;
+  font-weight: 500 !important;
+}
+
+/* Default inline horizontal layout for ALL checkbox/radio groups */
+.checkbox-group,
+.radio-group,
+.radio-group.horizontal {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  align-items: center !important;
+  margin-top: 8px !important;
+}
+
+/* Vertical layout ONLY when explicitly set */
+.checkbox-group.vertical,
+.radio-group.vertical:not(.horizontal) {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+/* Individual checkbox/radio labels - polished pill style */
+.checkbox-label,
+.radio-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  color: #1f2937 !important;
+  padding: 10px 16px !important;
+  background: linear-gradient(to bottom, #ffffff, #f9fafb) !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  white-space: nowrap !important;
+}
+
+.checkbox-label:hover,
+.radio-label:hover {
+  background: linear-gradient(to bottom, #f0fdf4, #ecfdf5) !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Checkbox/radio inputs */
+.checkbox-label input[type="checkbox"],
+.checkbox-label input[type="radio"],
+.radio-label input[type="checkbox"],
+.radio-label input[type="radio"] {
+  width: 20px !important;
+  height: 20px !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  accent-color: #10b981 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Regulation reference text in radio groups */
+.radio-label .regulation-ref {
+  font-size: 12px !important;
+  color: #6b7280 !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+.regulation-ref {
+  font-size: 12px;
+  color: #1a1a1a;
+  font-style: italic;
+}
+
+/* Field group */
+.electraform-field-group {
+  margin-bottom: 15px;
+}
+
+.electraform-field-group > label {
+  font-size: 13px;
+  color: #1a1a1a !important;
+  margin-bottom: 8px;
+  font-weight: 600;
+  display: block;
+}
+
+/* Input with suffix */
+.input-with-suffix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suffix {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+/* Other field */
+.other-field {
+  margin-top: 8px;
+}
+
+.other-field label {
+  font-size: 13px;
+  color: #1a1a1a !important;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Form error */
+.form-error {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Navigation tabs */
+.electraform-tabs {
+  display: flex;
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  margin: 0 -20px 20px -20px;
+  padding: 0 20px;
+}
+
+.electraform-tab {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1a1a1a;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.electraform-tab:hover {
+  color: #1a1a1a;
+}
+
+.electraform-tab.active {
+  color: var(--theme-primary, #10b981);
+  border-bottom-color: var(--theme-primary, #10b981);
+  font-weight: 500;
+}
+
+.tab-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-badge {
+  background: var(--theme-primary, #10b981);
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .electraform-row.two-columns,
+  .electraform-row.three-columns,
+  .electraform-row.four-columns {
+    grid-template-columns: 1fr;
+  }
+  
+  .field-with-button {
+    flex-direction: column;
+  }
+  
+  .radio-group.horizontal {
+    flex-direction: column;
+  }
+  
+  .electraform-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .electraform-tab {
+    white-space: nowrap;
+  }
+}
+
+/* ============================================
+   CIRCUIT TEST TABLE STYLING
+   ============================================ */
+.circuit-test-results-electraform table,
+.circuit-test-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  background: white;
+}
+
+.circuit-test-results-electraform table th,
+.circuit-test-table th {
+  background: var(--theme-section-header-bg, #10b981);
+  color: white !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid var(--theme-primary-dark, #059669);
+}
+
+.circuit-test-results-electraform table td,
+.circuit-test-table td {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  text-align: center;
+  font-size: 14px;
+  color: #000000 !important;
+  background: white;
+}
+
+.circuit-test-results-electraform table td input,
+.circuit-test-table td input,
+.circuit-test-results-electraform table td select,
+.circuit-test-table td select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #000000 !important;
+  background: white !important;
+  text-align: center;
+}
+
+.circuit-test-results-electraform table td input:focus,
+.circuit-test-table td input:focus,
+.circuit-test-results-electraform table td select:focus,
+.circuit-test-table td select:focus {
+  outline: none;
+  border-color: var(--theme-primary, #10b981);
+  box-shadow: 0 0 0 2px rgba(var(--theme-primary-rgb, 16, 185, 129), 0.15);
+}
+
+/* ============================================
+   SECTION FORM CONTAINER STYLING
+   ============================================ */
+.section-form,
+.form-section {
+  padding: 20px;
+  background: white;
+}
+
+.section-form h3,
+.section-form h4,
+.form-section h3,
+.form-section h4 {
+  color: #1a1a1a !important;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--theme-primary, #10b981);
+}
+
+/* Section header styling for inline JSX headers */
+.section-header {
+  background: var(--theme-section-header-bg, #10b981) !important;
+  color: white !important;
+  padding: 12px 20px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-left: 4px solid var(--theme-primary-dark, #059669);
+}
+
+.section-header h3 {
+  color: white !important;
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================================
+   BRANDED BUTTONS
+   ============================================ */
+.electraform-section button,
+.client-details-electraform button,
+.installation-details-electraform button,
+.circuit-test-results-electraform button {
+  background: var(--theme-primary, #10b981);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.electraform-section button:hover,
+.client-details-electraform button:hover,
+.installation-details-electraform button:hover,
+.circuit-test-results-electraform button:hover {
+  background: var(--theme-primary-dark, #059669);
+}
+
+/* Secondary/cancel buttons */
+.electraform-section button.secondary,
+.electraform-section button.cancel,
+.btn-secondary {
+  background: #f3f4f6;
+  color: #1a1a1a;
+  border: 1px solid #d1d5db;
+}
+
+.electraform-section button.secondary:hover,
+.electraform-section button.cancel:hover,
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+/* ============================================
+   OBSERVATION SECTION STYLING
+   ============================================ */
+.eicr-observations-electraform .observation-item,
+.observation-card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.eicr-observations-electraform .observation-code,
+.observation-code-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.observation-code-badge.c1 { background: #fee2e2; color: #dc2626; }
+.observation-code-badge.c2 { background: #ffedd5; color: #ea580c; }
+.observation-code-badge.c3 { background: #fef3c7; color: #ca8a04; }
+.observation-code-badge.fi { background: #d1fae5; color: #059669; }
+
+/* ============================================
+   DECLARATION SECTION STYLING
+   ============================================ */
+.declaration-electraform {
+  background: white;
+}
+
+.declaration-electraform .signature-box {
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  background: #fafafa;
+}
+
+.declaration-electraform .signature-line {
+  border-bottom: 2px solid #1a1a1a;
+  margin: 40px 20px 8px 20px;
+}
+
+/* ============================================
+   REQUIRED FIELD INDICATOR
+   ============================================ */
+.required,
+span[style*="color: red"] {
+  color: #dc2626 !important;
+  font-weight: bold;
+}
+
+/* ============================================
+   RADIO & CHECKBOX STYLING
+   ============================================ */
+.radio-label,
+.checkbox-label {
+  color: #1a1a1a !important;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.radio-label input[type="radio"],
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--theme-primary, #10b981);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* ============================================
+   SUFFIX/UNIT DISPLAY
+   ============================================ */
+.suffix,
+.unit-label {
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+}

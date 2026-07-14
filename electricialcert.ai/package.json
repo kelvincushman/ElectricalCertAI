@@ -1,0 +1,50 @@
+{
+  "name": "electricialcert.ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pm2:start": "./pm2-dev.sh start",
+    "pm2:stop": "./pm2-dev.sh stop",
+    "pm2:restart": "./pm2-dev.sh restart",
+    "pm2:status": "./pm2-dev.sh status",
+    "pm2:logs": "./pm2-dev.sh logs",
+    "pm2:kill": "./pm2-dev.sh kill"
+  },
+  "dependencies": {
+    "@google/genai": "^1.10.0",
+    "@google/generative-ai": "^0.24.1",
+    "@stripe/stripe-js": "^7.6.1",
+    "@supabase/supabase-js": "^2.44.4",
+    "@tailwindcss/postcss": "^4.1.17",
+    "autoprefixer": "^10.4.22",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "html2canvas": "^1.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "livekit-client": "^2.15.5",
+    "livekit-server-sdk": "^2.13.2",
+    "lucide-react": "^0.532.0",
+    "postcss": "^8.5.6",
+    "puppeteer": "^24.17.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.7.1",
+    "signature_pad": "^5.0.10",
+    "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0"
+  }
+}

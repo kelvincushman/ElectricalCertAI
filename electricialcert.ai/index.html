@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Circuit Board Inspector AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-bg': '#1a202c',
+              'brand-surface': '#2d3748',
+              'brand-primary': '#10b981',
+              'brand-secondary': '#38b2ac',
+              'brand-text': '#e2e8f0',
+              'brand-text-dim': '#a0aec0',
+            },
+          },
+        },
+      }
+    </script>
+    
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^18.2.0",
+    "react/": "https://esm.sh/react@^18.2.0/",
+    "react-dom/": "https://esm.sh/react-dom@^18.2.0/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.10.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.44.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-bg text-brand-text">
+    <div id="root"></div>
+    <!-- 
+      The Google Maps script is now added dynamically in index.tsx 
+      using the GOOGLE_MAPS_API_KEY from your environment.
+    -->
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

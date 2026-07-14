@@ -1,0 +1,9 @@
+{
+  "name": "ElectricialCert.AI",
+  "description": "An application to analyze electrical distribution boards using photos or a live video feed. The AI extracts circuit breaker information and provides interactive guidance to ensure all details are captured accurately. Results can be exported to JSON or CSV.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "prompt": ""
+}

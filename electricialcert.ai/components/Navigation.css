@@ -1,0 +1,72 @@
+.main-navigation {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  min-width: 250px;
+}
+
+.nav-group {
+  margin-bottom: 32px;
+}
+
+.nav-group:last-child {
+  margin-bottom: 0;
+}
+
+.nav-group h3 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.05em;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 4px 0;
+  font-size: 16px;
+  color: #4a5568;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Icon styling - themed green */
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--theme-primary, #10b981);
+}
+
+.nav-link:hover {
+  background-color: #f7fafc;
+  color: #2d3748;
+}
+
+.nav-link:hover .nav-icon {
+  color: var(--theme-primary-dark, #059669);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, var(--theme-primary, #10b981) 0%, var(--theme-primary-dark, #059669) 100%);
+  color: white;
+  font-weight: 500;
+}
+
+.nav-link.active .nav-icon {
+  color: white; /* White icon when active */
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .main-navigation {
+    min-width: unset;
+    width: 100%;
+  }
+}
